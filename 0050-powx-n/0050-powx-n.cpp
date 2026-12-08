@@ -1,22 +1,25 @@
 class Solution {
 public:
     double myPow(double x, int n) {
-        long  N = n; // Prevents overflow when n = INT_MIN
-        if( N == 0) return 1;
-        if(x == 0) return 0;
+        long long N = n;
+        if (N == 0) return 1.0;
+        if (x == 0) return 0.0;
+        
+        // Pehle N ko positive banao, lekin x ko 1/x mat karo
         if (N < 0) {
-            x = 1 / x;
             N = -N;
         }
         
-        double ans = 1; // Must be double to hold fractional values
+        double ans = 1.0;
         while (N > 0) {
             if (N % 2 == 1) {
                 ans = ans * x;
             }
             x = x * x;
-            N = N / 2; // Divide by 2 for binary exponentiation
+            N = N / 2;
         }
-        return ans;
+        
+        // Agar original n negative tha, toh aakhir mein 1.0 / ans return karo
+        return (n < 0) ? (1.0 / ans) : ans;
     }
 };
